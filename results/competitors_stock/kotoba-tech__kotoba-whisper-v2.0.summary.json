@@ -1,0 +1,52 @@
+{
+ "name": "kotoba-tech/kotoba-whisper-v2.0",
+ "model": "kotoba-tech/kotoba-whisper-v2.0",
+ "backend": "whisper",
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "dtype": "bfloat16",
+ "batch_size_requested": 256,
+ "batch_size_used": 256,
+ "rtfx": 171.55034685115587,
+ "audio_h": 12.467188506944444,
+ "elapsed_s": 261.6251115128398,
+ "load_s": 31.84290858451277,
+ "peak_mem_gb": 12.77270221710205,
+ "weighted": {
+  "cer_strict": 0.07282016433191273,
+  "cer_flex": 0.04996700273926887,
+  "cer_kana": 0.028603496186768825
+ },
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.915,
+   "elapsed_s": 186.0984873343259,
+   "rtfx": 131.11291418594692,
+   "batch_size": 256,
+   "cer_strict": 0.08122012326129462,
+   "cer_flex": 0.04957215395023455,
+   "cer_kana": 0.023983908450904298
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625,
+   "elapsed_s": 50.44315737206489,
+   "rtfx": 237.31352771405582,
+   "batch_size": 256,
+   "cer_strict": 0.05970087674058793,
+   "cer_flex": 0.044249613202681795,
+   "cer_kana": 0.028056515756619795
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.12,
+   "elapsed_s": 25.083466806448996,
+   "rtfx": 339.3119486103803,
+   "batch_size": 256,
+   "cer_strict": 0.06719113505571202,
+   "cer_flex": 0.0591404432472144,
+   "cer_kana": 0.042616383478380995
+  }
+ },
+ "torch": "2.14.0+cu126"
+}

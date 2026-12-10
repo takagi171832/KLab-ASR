@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+data/
+artifacts/
+results/hyps/
+results/invalid_contended/
+results/stale_prev_session/
+results/latency/
+results/logs/
+results/competitors_optimized/**/*.log
+hf_card/
+results/throughput/tmp*.json

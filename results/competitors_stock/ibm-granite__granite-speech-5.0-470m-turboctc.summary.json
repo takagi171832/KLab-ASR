@@ -1,0 +1,52 @@
+{
+ "name": "ibm-granite/granite-speech-5.0-470m-turboctc",
+ "model": "ibm-granite/granite-speech-5.0-470m-turboctc",
+ "backend": "granite",
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "dtype": "bfloat16",
+ "batch_size_requested": 512,
+ "batch_size_used": 512,
+ "rtfx": 1962.811235237906,
+ "audio_h": 12.467188506944444,
+ "elapsed_s": 22.866120704449713,
+ "load_s": 24.04540005605668,
+ "peak_mem_gb": 17.27933645248413,
+ "weighted": {
+  "cer_strict": 0.0633215555335083,
+  "cer_flex": 0.03762761779743032,
+  "cer_kana": 0.026591709363964378
+ },
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.915,
+   "elapsed_s": 13.860222212038934,
+   "rtfx": 1760.4274034514635,
+   "batch_size": 512,
+   "cer_strict": 0.058664347153764375,
+   "cer_flex": 0.03100118205945982,
+   "cer_kana": 0.02089855846539351
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625,
+   "elapsed_s": 5.121419433504343,
+   "rtfx": 2337.407388796688,
+   "batch_size": 512,
+   "cer_strict": 0.08893243940175348,
+   "cer_flex": 0.053924703455389376,
+   "cer_kana": 0.03634594086653019
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.12,
+   "elapsed_s": 3.884479058906436,
+   "rtfx": 2191.058278583194,
+   "batch_size": 512,
+   "cer_strict": 0.04065140198359251,
+   "cer_flex": 0.03370270601199951,
+   "cer_kana": 0.029193719206151863
+  }
+ },
+ "torch": "2.14.0+cu126"
+}

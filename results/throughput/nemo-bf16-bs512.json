@@ -1,0 +1,66 @@
+{
+ "name": "nemo-cuda-bf16-bs512",
+ "engine": "nemo",
+ "mode": "throughput",
+ "hardware": "NVIDIA RTX 6000 Ada Generation",
+ "args": {
+  "engine": "nemo",
+  "mode": "throughput",
+  "device": "cuda",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "order": "bench",
+  "compile": false,
+  "per_subset": 100,
+  "repeat": 1,
+  "warmup": 1
+ },
+ "load_s": 22.102986798621714,
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.914999999997,
+   "elapsed_s": 19.291172048076987,
+   "elapsed_runs": [
+    19.291172048076987
+   ],
+   "rtfx": 1264.8228391303091,
+   "cer_strict": 0.05886507423184721,
+   "cer_flex": 0.028622194467366982,
+   "cer_kana": 0.017404101299483502
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625000018,
+   "elapsed_s": 6.8416468957439065,
+   "elapsed_runs": [
+    6.8416468957439065
+   ],
+   "rtfx": 1749.7020538208299,
+   "cer_strict": 0.06106240330067045,
+   "cer_flex": 0.04105208870551831,
+   "cer_kana": 0.028929086820820887
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.119999999997,
+   "elapsed_s": 5.021828593686223,
+   "elapsed_runs": [
+    5.021828593686223
+   ],
+   "rtfx": 1694.8248713030036,
+   "cer_strict": 0.03241704420227746,
+   "cer_flex": 0.025284682257867026,
+   "cer_kana": 0.02237878159966846
+  }
+ },
+ "audio_h": 12.467188506944447,
+ "elapsed_s": 31.154647537507117,
+ "rtfx": 1440.6158365607143,
+ "weighted": {
+  "cer_strict": 0.05443570360922384,
+  "cer_flex": 0.03130457668869893,
+  "cer_kana": 0.021421399727637895
+ },
+ "peak_mem_gb": 11.40540361404419
+}

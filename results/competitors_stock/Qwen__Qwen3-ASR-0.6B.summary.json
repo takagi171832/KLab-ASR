@@ -1,0 +1,52 @@
+{
+ "name": "Qwen/Qwen3-ASR-0.6B",
+ "model": "Qwen/Qwen3-ASR-0.6B",
+ "backend": "qwen",
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "dtype": "bfloat16",
+ "batch_size_requested": 128,
+ "batch_size_used": 128,
+ "rtfx": 209.94930867414018,
+ "audio_h": 12.467188506944444,
+ "elapsed_s": 213.7748340703547,
+ "load_s": 14.177376046776772,
+ "peak_mem_gb": 21.0016131401062,
+ "weighted": {
+  "cer_strict": 0.09695939905367336,
+  "cer_flex": 0.07498062250162321,
+  "cer_kana": 0.046023841010187
+ },
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.915,
+   "elapsed_s": 125.41970557905734,
+   "rtfx": 194.54610332042046,
+   "batch_size": 128,
+   "cer_strict": 0.11501661574146352,
+   "cer_flex": 0.08369575722431623,
+   "cer_kana": 0.04746779701465399
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625,
+   "elapsed_s": 48.56413483340293,
+   "rtfx": 246.4955602743761,
+   "batch_size": 128,
+   "cer_strict": 0.07145951521402785,
+   "cer_flex": 0.05798865394533265,
+   "cer_kana": 0.03997046682551935
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.12,
+   "elapsed_s": 39.79099365789443,
+   "rtfx": 213.89563862553646,
+   "batch_size": 128,
+   "cer_strict": 0.08105791600342843,
+   "cer_flex": 0.07389494306354842,
+   "cer_kana": 0.05039830547497352
+  }
+ },
+ "torch": "2.14.0+cu126"
+}

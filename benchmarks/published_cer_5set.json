@@ -1,0 +1,14 @@
+{
+  "_source": "asr-ja-bench v1.1, 5 subsets (FLEURS/JSUT/JVNV/TEDxJP-10K/SpeechBSD), jacer v1.2 CER strict %, time-weighted. KLab-ASR v1.0: TUT-SLP-lab evaluation of the released .nemo. Others: Haas-ja-v1.0 model card table.",
+  "TUT-SLP-lab/KLab-ASR-v1.0": 6.07,
+  "third-intelligence/Haas-ja-v1.0": 6.12,
+  "nvidia/parakeet-tdt_ctc-0.6b-ja": 7.23,
+  "ibm-granite/granite-speech-5.0-470m-turboctc": 7.23,
+  "openai/whisper-large-v3": 7.22,
+  "kotoba-tech/kotoba-whisper-v2.0": 8.04,
+  "kotoba-tech/kotoba-whisper-bilingual-v1.0": 8.45,
+  "Qwen/Qwen3-ASR-1.7B": 7.59,
+  "Qwen/Qwen3-ASR-0.6B": 9.77,
+  "CohereLabs/cohere-transcribe-03-2026": 12.35,
+  "nvidia/nemotron-3.5-transcribe-30b-a4b": 6.89
+}

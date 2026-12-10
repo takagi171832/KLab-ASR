@@ -1,0 +1,52 @@
+{
+ "name": "CohereLabs/cohere-transcribe-03-2026",
+ "model": "CohereLabs/cohere-transcribe-03-2026",
+ "backend": "cohere",
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "dtype": "bfloat16",
+ "batch_size_requested": 256,
+ "batch_size_used": 256,
+ "rtfx": 371.35399545571795,
+ "audio_h": 12.467188506944444,
+ "elapsed_s": 120.86009353399277,
+ "load_s": 7.235301008448005,
+ "peak_mem_gb": 24.375084400177002,
+ "weighted": {
+  "cer_strict": 0.11549797339607586,
+  "cer_flex": 0.051711580773226205,
+  "cer_kana": 0.024252531959164873
+ },
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.915,
+   "elapsed_s": 72.56688634585589,
+   "rtfx": 336.240346371061,
+   "batch_size": 256,
+   "cer_strict": 0.07783750027878761,
+   "cer_flex": 0.036502590866174515,
+   "cer_kana": 0.017381373122794655
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625,
+   "elapsed_s": 25.82496805023402,
+   "rtfx": 463.5375967054303,
+   "batch_size": 256,
+   "cer_strict": 0.24689014956162972,
+   "cer_flex": 0.09625580195977308,
+   "cer_kana": 0.037805819377789714
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.12,
+   "elapsed_s": 22.468239137902856,
+   "rtfx": 378.8067212459985,
+   "batch_size": 256,
+   "cer_strict": 0.03866168727807028,
+   "cer_flex": 0.03266193216603404,
+   "cer_kana": 0.024888336326380257
+  }
+ },
+ "torch": "2.14.0+cu126"
+}

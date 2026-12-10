@@ -1,0 +1,57 @@
+{
+ "name": "third-intelligence/Haas-ja-v1.0",
+ "backend": "nemo",
+ "optimized": true,
+ "variant": "bs200",
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "dtype": "bfloat16",
+ "load_s": 15.692834798246622,
+ "rtfx": 2832.7428244517,
+ "audio_h": 12.467188506944444,
+ "elapsed_s": 15.84396516252309,
+ "peak_mem_gb": 3.4928417205810547,
+ "weighted": {
+  "cer_strict": 0.047880140437996876,
+  "cer_flex": 0.02701147997630239,
+  "cer_kana": 0.017829166122577556
+ },
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.915,
+   "elapsed_s": 8.338439963757992,
+   "elapsed_runs": [
+    8.338439963757992
+   ],
+   "rtfx": 2926.196639425509,
+   "cer_strict": 0.053148069674599105,
+   "cer_flex": 0.024265673439346967,
+   "cer_kana": 0.013580085571585233
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625,
+   "elapsed_s": 3.9426526008173823,
+   "elapsed_runs": [
+    3.9426526008173823
+   ],
+   "rtfx": 3036.2410379545563,
+   "cer_strict": 0.0451985559566787,
+   "cer_flex": 0.030593089221248065,
+   "cer_kana": 0.022502265328724368
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.12,
+   "elapsed_s": 3.5628725979477167,
+   "elapsed_runs": [
+    3.5628725979477167
+   ],
+   "rtfx": 2388.836470016517,
+   "cer_strict": 0.03654952859066977,
+   "cer_flex": 0.029845720582833354,
+   "cer_kana": 0.02343785974121656
+  }
+ },
+ "torch": "2.14.0+cu126"
+}

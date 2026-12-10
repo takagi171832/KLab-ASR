@@ -1,0 +1,57 @@
+[project]
+name = "klab-asr"
+version = "1.0.0"
+description = "Fast GPU inference for KLab-ASR v1.0, a Japanese FastConformer-CTC model"
+readme = "README.md"
+license = "CC-BY-NC-4.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "huggingface_hub",
+    "torch",
+    "torchaudio",
+    "nemo_toolkit[asr]==3.0.0",
+    "soundfile",
+    "numpy",
+    "sentencepiece>=0.2.3",
+]
+
+[project.urls]
+Model = "https://huggingface.co/TUT-SLP-lab/KLab-ASR-v1.0"
+
+[project.scripts]
+klab-asr = "klab_asr.cli:main"
+klab-asr-bench = "klab_asr.bench:main"
+
+[dependency-groups]
+bench = ["jacer", "matplotlib>=3.11.2"]
+dev = ["ruff"]
+
+[tool.uv]
+default-groups = ["bench", "dev"]
+index-strategy = "unsafe-best-match"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchaudio = { index = "pytorch-cu126" }
+jacer = { git = "https://github.com/third-intelligence/jacer.git", rev = "b861959fe0a8f67f47c848d19c1a9cb8a32e1c2e" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "NPY", "PERF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/klab_asr"]

@@ -1,0 +1,52 @@
+{
+ "name": "openai/whisper-large-v3",
+ "model": "openai/whisper-large-v3",
+ "backend": "whisper",
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "dtype": "bfloat16",
+ "batch_size_requested": 256,
+ "batch_size_used": 128,
+ "rtfx": 91.4926203318104,
+ "audio_h": 12.467188506944444,
+ "elapsed_s": 490.5518987458199,
+ "load_s": 6.029532242566347,
+ "peak_mem_gb": 46.42431449890137,
+ "weighted": {
+  "cer_strict": 0.06374397191572224,
+  "cer_flex": 0.04197386929792787,
+  "cer_kana": 0.025105755170945283
+ },
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.915,
+   "elapsed_s": 331.1631641732529,
+   "rtfx": 73.67943551606731,
+   "batch_size": 128,
+   "cer_strict": 0.06868583238545546,
+   "cer_flex": 0.03735753953208288,
+   "cer_kana": 0.017790480303193877
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625,
+   "elapsed_s": 95.47320358362049,
+   "rtfx": 125.38432958851433,
+   "batch_size": 128,
+   "cer_strict": 0.06273336771531718,
+   "cer_flex": 0.049798865394533265,
+   "cer_kana": 0.03478538107863208
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.12,
+   "elapsed_s": 63.91553098894656,
+   "rtfx": 133.16200097706925,
+   "batch_size": 128,
+   "cer_strict": 0.05099791845230807,
+   "cer_flex": 0.04420227745806293,
+   "cer_kana": 0.03246304738223511
+  }
+ },
+ "torch": "2.14.0+cu126"
+}
