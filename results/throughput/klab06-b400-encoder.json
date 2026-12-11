@@ -1,0 +1,76 @@
+{
+ "name": "klab06-b400-encoder",
+ "model": "TUT-SLP-lab/KLab-ASR-v1.0",
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "args": {
+  "engine": "klab",
+  "model": "TUT-SLP-lab/KLab-ASR-v1.0",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "batch_seconds": 400.0,
+  "compile": "encoder",
+  "subsets": [
+   "jsut",
+   "jvnv",
+   "fleurs"
+  ],
+  "limit": null,
+  "repeat": 3,
+  "warmup": 2,
+  "tag": "klab06-b400-encoder"
+ },
+ "load_s": 22.559337777085602,
+ "subsets": {
+  "jsut": {
+   "samples": 5000,
+   "audio_s": 24399.914999999997,
+   "elapsed_s": 5.425558650866151,
+   "elapsed_runs": [
+    5.3481202544644475,
+    5.425558650866151,
+    5.510539569891989
+   ],
+   "rtfx": 4497.217073877679,
+   "cer_strict": 0.05892454892164953,
+   "cer_flex": 0.02857758845001524,
+   "cer_kana": 0.01735864494610581
+  },
+  "jvnv": {
+   "samples": 1375,
+   "audio_s": 11970.843625000018,
+   "elapsed_s": 2.442121027968824,
+   "elapsed_runs": [
+    2.4027623180299997,
+    2.442121027968824,
+    2.4621991822496057
+   ],
+   "rtfx": 4901.822427267858,
+   "cer_strict": 0.06159876224858174,
+   "cer_flex": 0.04152656008251676,
+   "cer_kana": 0.02931503171460214
+  },
+  "fleurs": {
+   "samples": 650,
+   "audio_s": 8511.119999999997,
+   "elapsed_s": 1.7239345656707883,
+   "elapsed_runs": [
+    1.6955688800662756,
+    1.7239345656707883,
+    1.7310243370011449
+   ],
+   "rtfx": 4937.031932350805,
+   "cer_strict": 0.03253948818415575,
+   "cer_flex": 0.025407126239745316,
+   "cer_kana": 0.022655062853985358
+  }
+ },
+ "audio_h": 12.467188506944447,
+ "elapsed_s": 9.591614244505763,
+ "rtfx": 4679.2831197010555,
+ "weighted": {
+  "cer_strict": 0.05463431343047637,
+  "cer_flex": 0.03143009672534513,
+  "cer_kana": 0.021552018540877002
+ },
+ "peak_mem_gb": 1.7819762229919434
+}

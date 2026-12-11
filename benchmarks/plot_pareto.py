@@ -45,7 +45,7 @@ OVER_NUDGE = {
 }
 ZOOM_NUDGE = {
     "Granite-Speech 5.0 TurboCTC": (-10, 6),
-    "Parakeet TDT-CTC 0.6B ja": (10, 6),
+    "Parakeet TDT-CTC 0.6B ja": (10, -8),
     "Haas-ja-v1.0": (10, 6),
     "KLab-ASR v1.0": (-10, -8),
 }
@@ -71,7 +71,7 @@ def main() -> None:
     ap.add_argument("--stock", type=Path, nargs="*", default=[res / "competitors_stock"])
     ap.add_argument("--optimized", type=Path, nargs="*", default=[res / "competitors_optimized"])
     ap.add_argument("--ours-stock", type=Path, default=res / "throughput/nemo-bf16-bs512.json")
-    ap.add_argument("--ours", type=Path, default=res / "throughput/klab-bf16-b200-compile.json")
+    ap.add_argument("--ours", type=Path, default=res / "throughput/klab06-b200-k16-encoder.json")
     ap.add_argument("--cer-table", type=Path, default=ROOT / "benchmarks/published_cer_5set.json")
     ap.add_argument("--cer-label", default=None)
     ap.add_argument("--title", default="Japanese ASR on GPU (RTX 6000 Ada)")
@@ -147,15 +147,16 @@ def draw(best: dict, front: list, zoom: bool, a: argparse.Namespace, out: Path) 
     fig, ax = plt.subplots(figsize=(8, 5) if zoom else (8, 5.2), dpi=160)
     if not zoom:
         ax.set_xscale("log")
-    ax.plot(
-        [p[0] for p in fr],
-        [p[1] for p in fr],
-        ls="--",
-        lw=1.3,
-        color=INK2,
-        zorder=1,
-        label="Pareto frontier",
-    )
+    if len(fr) > 1:
+        ax.plot(
+            [p[0] for p in fr],
+            [p[1] for p in fr],
+            ls="--",
+            lw=1.3,
+            color=INK2,
+            zorder=1,
+            label="Pareto frontier",
+        )
     for m, (x, y) in pts.items():
         ours = m == OURS_ID
         ax.scatter(
@@ -200,7 +201,8 @@ def draw(best: dict, front: list, zoom: bool, a: argparse.Namespace, out: Path) 
     else:
         ax.set_xlim(min(xs) / 1.4, max(xs) * 2.5)
         ax.set_ylim(min(ys) - 0.5, max(ys) + 0.5)
-    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    if len(fr) > 1:
+        ax.legend(frameon=False, fontsize=8, loc="upper right")
     fig.tight_layout(rect=(0, 0.05 if a.note else 0, 1, 1))
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out)

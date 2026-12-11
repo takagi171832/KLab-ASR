@@ -35,6 +35,7 @@ def build_engine(a: argparse.Namespace):
         batch_seconds=a.batch_seconds,
         max_batch=a.batch_size,
         compile=a.compile,
+        bucket_frames=a.bucket_frames,
     )
 
 
@@ -53,7 +54,14 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--dtype", default="bf16", choices=["bf16", "fp16", "fp32"])
     p.add_argument("--batch-size", type=int, default=512, help="utterances per call")
     p.add_argument("--batch-seconds", type=float, default=200, help="padded audio per sub-batch")
-    p.add_argument("--compile", action="store_true", help="torch.compile each Conformer block")
+    p.add_argument(
+        "--compile",
+        nargs="?",
+        const="encoder",
+        choices=["encoder", "layers"],
+        help="torch.compile the whole encoder (default) or each Conformer block",
+    )
+    p.add_argument("--bucket-frames", type=int, default=16, help="time bucket (feature frames)")
     p.add_argument("--subsets", nargs="*", default=None)
     p.add_argument("--limit", type=int, default=None, help="utterances per subset (debug)")
     p.add_argument("--repeat", type=int, default=3)
@@ -69,7 +77,7 @@ def main(argv: list[str] | None = None) -> None:
     name = a.tag or (
         f"{a.engine}-{a.dtype}-bs{a.batch_size}"
         + (f"-b{a.batch_seconds:g}" if a.engine == "klab" else "")
-        + ("-compile" if a.compile and a.engine == "klab" else "")
+        + (f"-compile-{a.compile}" if a.compile and a.engine == "klab" else "")
     )
     print(f"[{name}] loaded in {load_s:.1f}s; subsets={subsets}", flush=True)
 

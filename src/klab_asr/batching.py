@@ -25,11 +25,14 @@ def length_batches(
         yield batch
 
 
-def collate(audios: list[np.ndarray], idx: list[int], pad_multiple: int = 1):
+def collate(audios: list[np.ndarray], idx: list[int], pad_multiple: int = 1, pin: bool = False):
+    """Pad a batch into one [B, T] float32 tensor (page-locked if ``pin``, for async H2D)."""
     lens = [len(audios[i]) for i in idx]
     t = max(lens)
     t = -(-t // pad_multiple) * pad_multiple
-    x = np.zeros((len(idx), t), dtype=np.float32)
+    x = torch.empty((len(idx), t), dtype=torch.float32, pin_memory=pin)
+    xn = x.numpy()
     for j, i in enumerate(idx):
-        x[j, : lens[j]] = audios[i]
-    return torch.from_numpy(x), torch.tensor(lens, dtype=torch.int64)
+        xn[j, : lens[j]] = audios[i]
+        xn[j, lens[j] :] = 0.0
+    return x, torch.tensor(lens, dtype=torch.int64, pin_memory=pin)

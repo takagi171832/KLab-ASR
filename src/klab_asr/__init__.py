@@ -17,9 +17,16 @@ def nemo_path(model: str | Path = REPO_ID) -> str:
     """A local ``.nemo`` path, or a Hugging Face repo id to download it from."""
     if Path(model).is_file():
         return str(model)
-    from huggingface_hub import hf_hub_download
+    from huggingface_hub import HfApi, hf_hub_download
 
-    return hf_hub_download(str(model), NEMO_FILENAME)
+    repo = str(model)
+    if repo == REPO_ID:
+        return hf_hub_download(repo, NEMO_FILENAME)
+    # other NeMo CTC repos: use their single .nemo file
+    nemos = [f for f in HfApi().list_repo_files(repo) if f.endswith(".nemo")]
+    if len(nemos) != 1:
+        raise ValueError(f"{repo}: expected one .nemo file, found {nemos}")
+    return hf_hub_download(repo, nemos[0])
 
 
 def __getattr__(name: str):
